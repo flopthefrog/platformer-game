@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Menu </title>
+        <script src="https://simplycodingcourses.com/files/simplyjs/simply.js"></script>
+        <script>
+            function start(){
+            sjs.open();
+            
+            //Background
+                var background = new sjs.Image("Images/background.png");
+                background.setSize(sjs.getWidth(), sjs.getHeight());
+
+            //Text
+            var menuText = new sjs.Text("Evil Robots", 28, "red");
+            menuText.centerH().offset(0, 20);
+            var gameText = new sjs.Text("Create your own levels and try to beat them!",28,"#ff0");
+            gameText.centerH().offset(0, 70);
+            var infoText = new sjs.Text("Created by James Shetlar", 20, "orange");
+            infoText.bottom().centerH().offset(0, -20);
+            
+            //Design Button
+            var designBtn = new sjs.Button("Design Level", function(){
+                window.location = "platform.html";
+            });
+            designBtn.center();
+
+            var playBtn = new sjs.Button("Play Level", function(){
+                window.location = "level1.html";
+            });
+            playBtn.center().offset(0,50);
+        }
+        </script>
+    </head>
+    <body onload="start()">
+        <h1> Platformer </h1>
+        <div id="target" style="margin:auto;background:grey;"></div>
+    </body>
+</html>

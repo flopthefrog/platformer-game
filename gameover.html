@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Menu </title>
+        <script src="https://simplycodingcourses.com/files/simplyjs/simply.js"></script>
+        <script>
+            function start(){
+            sjs.open();
+            
+            //Background
+            var background = new sjs.Image("Images/background.png");
+            background.setSize(sjs.getWidth(), sjs.getHeight());
+
+            //Text and Score Display
+            var gameoverText = new sjs.Text("Game Over!", 28, "blue");
+            gameoverText.centerH().offset(0,25);
+
+            var scoreText = new sjs.Text("Your Score: ", 24, "orange");
+            scoreText.setText("Score: " + localStorage.getItem("score"));
+            scoreText.centerH().offset(0,100);
+
+            //Button
+            var startBtn = new sjs.Button("Restart", function(){
+                window.location = "test.html";
+            });
+            startBtn.center();
+
+            //Level Editor Button
+            var levelEditorButton = new sjs.Button("Level Editor", function(){
+                window.location = "win.html";
+            });
+            levelEditorButton.center().offset(0,50);
+
+            
+
+        }
+        </script>
+    </head>
+    <body onload="start()">
+        <h1> Platformer </h1>
+        <div id="target" style="margin:auto;background:grey;"></div>
+    </body>
+</html>
